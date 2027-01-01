@@ -1,0 +1,37 @@
+name: PROPer Tracking
+slug: application
+description: AirXcel maintenance management
+version: "1.0.1"
+image: ghcr.io/airxcelltd/proper-tracking-application
+arch: [amd64, aarch64]
+startup: application
+boot: auto
+init: false
+backup: cold
+timeout: 120
+watchdog: "http://[HOST]:8080/health"
+map:
+  - type: app_config
+    read_only: true
+options:
+  database_host: e0123f46-postgresql
+  database_port: 5432
+  database_name: proper_dev
+  database_user: proper
+  database_password: ""
+  migration_password: ""
+  origin: ""
+  administrator_email: ""
+  initial_password: ""
+  import_key: ""
+schema:
+  database_host: str
+  database_port: port
+  database_name: str
+  database_user: str
+  database_password: password
+  migration_password: password
+  origin: str
+  administrator_email: str?
+  initial_password: password?
+  import_key: password?
