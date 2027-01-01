@@ -1,0 +1,20 @@
+name: PROPer Tracking PostgreSQL
+slug: postgresql
+description: Private PostgreSQL 17 database for PROPer Tracking
+version: "1.0.0"
+image: ghcr.io/airxcelltd/proper-tracking-postgresql
+arch: [amd64, aarch64]
+startup: services
+boot: auto
+init: false
+backup: cold
+timeout: 60
+watchdog: "tcp://[HOST]:5432"
+options:
+  admin_password: ""
+  application_password: ""
+  migration_password: ""
+schema:
+  admin_password: password
+  application_password: password
+  migration_password: password
